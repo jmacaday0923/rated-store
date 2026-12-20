@@ -771,3 +771,313 @@
     margin: -1.75rem -1.75rem 1.5rem;
   }
 }
+
+/*
+ * WooCommerce cart and checkout blocks. Their CSS is unlayered, so these
+ * rules are too, scoped to the store pages to stay more specific.
+ */
+.rd-store-page .wc-block-components-button:not(.is-link),
+.rd-store-page .wc-block-cart__submit-button,
+.rd-store-page .wc-block-components-checkout-place-order-button {
+  min-height: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  padding: 11px 28px;
+  background-color: var(--color-yellow);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  box-shadow: none;
+  text-decoration: none;
+}
+
+.rd-store-page .wc-block-components-button:not(.is-link):hover,
+.rd-store-page .wc-block-components-button:not(.is-link):focus-visible {
+  background-color: var(--color-yellow-deep);
+  color: var(--color-ink);
+}
+
+.rd-store-page .wc-block-components-button:not(.is-link) .wc-block-components-button__text {
+  font: inherit;
+}
+
+.rd-store-page .wc-block-components-button.is-link {
+  color: var(--color-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rd-store-page .wc-block-components-title,
+.rd-store-page .wc-block-components-checkout-step__title,
+.rd-store-page .wc-block-components-checkout-order-summary__title-text,
+.rd-store-page .wc-block-cart__totals-title,
+.rd-store-page .wc-block-cart-items__header {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0;
+}
+
+.rd-store-page .wc-block-components-checkout-step__title,
+.rd-store-page .wc-block-components-checkout-order-summary__title-text {
+  font-size: 24px;
+  line-height: 28px;
+}
+
+.rd-store-page .wc-block-cart__totals-title,
+.rd-store-page .wc-block-cart-items__header {
+  font-size: 16px;
+}
+
+/* Inputs */
+.rd-store-page .wc-block-components-text-input input,
+.rd-store-page .wc-block-components-combobox .components-combobox-control input.components-combobox-control__input,
+.rd-store-page .wc-blocks-components-select .wc-blocks-components-select__select,
+.rd-store-page .wc-block-components-textarea,
+.rd-store-page .wc-block-components-totals-coupon__input input {
+  border: 1.5px solid var(--color-ink);
+  border-radius: var(--radius-control);
+  background-color: var(--color-white);
+  color: var(--color-ink);
+}
+
+.rd-store-page .wc-block-components-text-input.has-error input,
+.rd-store-page .wc-blocks-components-select.has-error .wc-blocks-components-select__select {
+  border-color: var(--color-alert);
+}
+
+.rd-store-page .wc-block-components-validation-error {
+  color: var(--color-alert);
+}
+
+.rd-store-page .wc-block-components-radio-control__option,
+.rd-store-page .wc-block-components-radio-control-accordion-option {
+  border-radius: var(--radius-control);
+}
+
+.rd-store-page .wc-block-components-radio-control .wc-block-components-radio-control__input:checked {
+  border-color: var(--color-ink);
+}
+
+.rd-store-page .wc-block-components-radio-control .wc-block-components-radio-control__input:checked::before {
+  background: var(--color-ink);
+}
+
+.rd-store-page .wc-block-components-checkbox .wc-block-components-checkbox__input[type="checkbox"]:checked {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+}
+
+.rd-store-page .wc-block-components-checkbox .wc-block-components-checkbox__mark {
+  fill: var(--color-white);
+}
+
+/* The order summary and cart totals sit in a white card. */
+.rd-store-page .wc-block-cart__sidebar,
+.rd-store-page .wp-block-woocommerce-checkout-order-summary-block {
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-card);
+  background-color: var(--color-card);
+}
+
+.rd-store-page .wc-block-cart__sidebar {
+  padding: 20px 20px 24px;
+  align-self: flex-start;
+}
+
+.rd-store-page .wc-block-components-totals-item {
+  font-size: 16px;
+}
+
+.rd-store-page .wc-block-components-totals-footer-item .wc-block-components-totals-item__label,
+.rd-store-page .wc-block-components-totals-footer-item .wc-block-components-totals-item__value {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* Cart items */
+.rd-store-page .wc-block-components-product-name {
+  color: var(--color-ink);
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.rd-store-page .wc-block-cart-item__image img,
+.rd-store-page .wc-block-components-order-summary-item__image img {
+  border-radius: var(--radius-control);
+  background-color: var(--color-paper);
+}
+
+.rd-store-page .wc-block-components-order-summary-item__image img {
+  background-color: var(--color-paper);
+}
+
+.rd-store-page .wc-block-components-quantity-selector {
+  border-radius: var(--radius-control);
+}
+
+.rd-store-page .wc-block-components-quantity-selector::after {
+  border-color: var(--color-line);
+  border-radius: var(--radius-control);
+}
+
+.rd-store-page .wc-block-cart-item__remove-link {
+  color: var(--color-muted);
+  font-size: 15px;
+}
+
+.rd-store-page .wc-block-components-notice-banner {
+  border-radius: var(--radius-control);
+}
+
+.rd-store-page .rd-quote {
+  max-width: 64rem;
+}
+
+.rd-store-page table.wc-block-cart-items .wc-block-cart-items__row .wc-block-components-product-name,
+.rd-store-page .wc-block-components-order-summary-item .wc-block-components-product-name {
+  font-size: 17px;
+  line-height: 24px;
+}
+
+.rd-store-page .wc-block-cart .wc-block-cart__totals-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* Order confirmation and account pages: WooCommerce's classic markup. */
+@layer components {
+  .rd-store-page .woocommerce-notice--success,
+  .rd-store-page .woocommerce-thankyou-order-received {
+    @apply text-[21px] leading-8 font-semibold;
+  }
+  .rd-store-page ul.woocommerce-order-overview {
+    @apply mt-6 grid list-none gap-4 rounded-card border-2 border-ink bg-card p-6 sm:grid-cols-2 lg:grid-cols-5;
+  }
+  .rd-store-page ul.woocommerce-order-overview li {
+    @apply grid gap-1 text-[14px] text-muted uppercase;
+  }
+  .rd-store-page ul.woocommerce-order-overview strong {
+    @apply text-[18px] text-ink normal-case;
+  }
+  .rd-store-page .woocommerce-order > p {
+    @apply mt-6 max-w-[720px] text-[18px];
+  }
+  .rd-store-page .woocommerce-order-details,
+  .rd-store-page .woocommerce-customer-details,
+  .rd-store-page .woocommerce-MyAccount-content > * + * {
+    @apply mt-10;
+  }
+  .rd-store-page .woocommerce-order-details__title,
+  .rd-store-page .woocommerce-column__title,
+  .rd-store-page .woocommerce-MyAccount-content h2 {
+    @apply mb-4 text-[28px] leading-8;
+  }
+  .rd-store-page table.shop_table {
+    @apply w-full max-w-[760px] border-collapse text-left text-[17px];
+  }
+  .rd-store-page table.shop_table th,
+  .rd-store-page table.shop_table td {
+    @apply border-b border-line py-3 pr-4 align-top;
+  }
+  .rd-store-page table.shop_table thead th {
+    @apply font-mono text-[13px] tracking-[0.04em] text-muted uppercase;
+  }
+  .rd-store-page table.shop_table tfoot th {
+    @apply font-semibold;
+  }
+  .rd-store-page table.shop_table tfoot tr:last-child th,
+  .rd-store-page table.shop_table tfoot tr:last-child td {
+    @apply border-b-2 border-ink text-[20px] font-semibold;
+  }
+  .rd-store-page table.shop_table small {
+    @apply text-[14px] font-normal text-muted;
+  }
+  .rd-store-page .woocommerce-columns--addresses {
+    @apply grid gap-6 sm:grid-cols-2;
+  }
+  .rd-store-page .woocommerce-customer-details address {
+    @apply rounded-card border-2 border-line bg-card p-5 leading-7 not-italic;
+  }
+  .rd-store-page .woocommerce-customer-details > address {
+    @apply max-w-[760px];
+  }
+
+  /* Account */
+  .rd-store-page .woocommerce:has(.woocommerce-MyAccount-navigation) {
+    @apply grid gap-8 lg:grid-cols-[240px_minmax(0,1fr)];
+  }
+  .rd-store-page .woocommerce-MyAccount-navigation ul {
+    @apply grid list-none gap-1 p-0;
+  }
+  .rd-store-page .woocommerce-MyAccount-navigation a {
+    @apply block rounded-control px-3 py-2 font-semibold hover:bg-card;
+  }
+  .rd-store-page .woocommerce-MyAccount-navigation .is-active a {
+    @apply bg-ink text-white;
+  }
+  .rd-store-page .woocommerce-MyAccount-content a:not(.button),
+  .rd-store-page .woocommerce-form-login a,
+  .rd-store-page .woocommerce-form-register a {
+    @apply font-semibold underline underline-offset-2;
+  }
+  .rd-store-page .woocommerce-form-row,
+  .rd-store-page .form-row {
+    @apply mt-4 grid max-w-[480px] gap-1.5;
+  }
+  .rd-store-page .woocommerce-form-row label,
+  .rd-store-page .form-row label {
+    @apply font-semibold;
+  }
+  .rd-store-page .woocommerce-Input,
+  .rd-store-page .input-text {
+    @apply w-full rounded-control border-[1.5px] border-ink bg-white px-3 py-2.5 text-[17px];
+  }
+  .rd-store-page .woocommerce-form-login__rememberme {
+    @apply flex items-center gap-2 font-normal;
+  }
+  .rd-store-page button.button,
+  .rd-store-page a.button,
+  .rd-store-page .woocommerce-button {
+    @apply mt-4 inline-flex items-center justify-center rounded-control bg-yellow text-[16px] leading-[22px] font-semibold text-ink hover:bg-yellow-deep;
+    padding: 11px 28px;
+  }
+  .rd-store-page .u-columns {
+    @apply grid gap-10 lg:grid-cols-2;
+  }
+}
+
+@layer components {
+  .rd-store-page .form-row > .button,
+  .rd-store-page .woocommerce-form-row > .button {
+    @apply justify-self-start;
+  }
+}
+
+.rd-store-page table.wc-block-cart-items .wc-block-cart-items__row .wc-block-cart-item__prices,
+.rd-store-page table.wc-block-cart-items .wc-block-cart-items__row .wc-block-components-product-metadata {
+  font-size: 15px;
+}
+
+.rd-store-page .rd-notices {
+  margin-bottom: 24px;
+}
+
+.rd-store-page .rd-notices [tabindex="-1"]:focus {
+  outline: none;
+}
+
+.rd-store-page .wp-block-woocommerce-checkout-order-summary-block .wc-block-components-checkout-order-summary__title {
+  padding-inline: 16px;
+}
+
+.rd-store-page .wc-block-components-order-summary-item .wc-block-components-product-name {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  text-transform: none;
+}

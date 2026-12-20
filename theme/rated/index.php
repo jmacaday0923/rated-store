@@ -8,6 +8,13 @@ if ( have_posts() ) :
 		$is_elementor = class_exists( '\Elementor\Plugin' ) && \Elementor\Plugin::$instance->documents->get( get_the_ID() )?->is_built_with_elementor();
 		if ( $is_elementor ) :
 			the_content();
+		elseif ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() || is_account_page() ) ) :
+			?>
+			<article class="container-page rd-store-page py-12 lg:py-16">
+				<h1 class="rd-page-title"><?php the_title(); ?></h1>
+				<div class="mt-8"><?php the_content(); ?></div>
+			</article>
+			<?php
 		else :
 			?>
 			<article class="container-page py-14 lg:py-20">

@@ -102,10 +102,15 @@ function rated_quote_order(): ?WC_Order {
 	// phpcs:enable
 }
 
-// The form sits under the cart, and the thank-you message above it.
+// The form sits under the cart, and the thank-you message above it. The
+// cart block doesn't show messages saved by plain forms, such as the job
+// finder's, so they're printed here too.
 add_filter(
 	'render_block_woocommerce/cart',
 	function ( $html ) {
+		if ( wc_notice_count() ) {
+			$html = '<div class="rd-notices">' . wc_print_notices( true ) . '</div>' . $html;
+		}
 		$quote = rated_quote_order();
 		if ( $quote ) {
 			$thanks = sprintf(

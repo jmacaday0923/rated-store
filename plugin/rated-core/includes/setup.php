@@ -4,7 +4,7 @@
 // `wp rated setup`. Products that already exist are left alone.
 defined( 'ABSPATH' ) || exit;
 
-const RATED_SETUP_VERSION = 4;
+const RATED_SETUP_VERSION = 5;
 
 // Raised when the home page layout changes, so setup writes it again.
 const RATED_HOME_VERSION = 2;
@@ -102,6 +102,7 @@ function rated_setup_settings() {
 
 	rated_setup_tax();
 	rated_setup_shipping();
+	rated_setup_payments();
 }
 
 function rated_setup_tax() {
@@ -124,26 +125,30 @@ function rated_setup_tax() {
 }
 
 function rated_setup_shipping() {
+	// Flat rate costs are entered before GST, so $9.50 in New Zealand is
+	// stored as 9.50 / 1.15. Australia has no GST rate here.
 	$zones = array(
-		'New Zealand' => array( 'NZ', 9.5, 150 ),
+		'New Zealand' => array( 'NZ', round( 9.5 / 1.15, 4 ), 150 ),
 		'Australia'   => array( 'AU', 24, 300 ),
 	);
-	$existing = wp_list_pluck( WC_Shipping_Zones::get_zones(), 'zone_name' );
+	$existing = array_column( WC_Shipping_Zones::get_zones(), 'id', 'zone_name' );
 
 	foreach ( $zones as $name => [ $country, $flat, $free_over ] ) {
-		if ( in_array( $name, $existing, true ) ) {
-			continue;
+		$zone = new WC_Shipping_Zone( $existing[ $name ] ?? null );
+		if ( ! isset( $existing[ $name ] ) ) {
+			$zone->set_zone_name( $name );
+			$zone->add_location( $country, 'country' );
+			$zone->save();
+			$zone->add_shipping_method( 'flat_rate' );
+			$zone->add_shipping_method( 'free_shipping' );
 		}
-		$zone = new WC_Shipping_Zone();
-		$zone->set_zone_name( $name );
-		$zone->add_location( $country, 'country' );
-		$zone->save();
-
-		$flat_id = $zone->add_shipping_method( 'flat_rate' );
-		update_option( "woocommerce_flat_rate_{$flat_id}_settings", array( 'title' => 'Courier', 'cost' => (string) $flat, 'tax_status' => 'taxable' ) );
-
-		$free_id = $zone->add_shipping_method( 'free_shipping' );
-		update_option( "woocommerce_free_shipping_{$free_id}_settings", array( 'title' => 'Free courier', 'requires' => 'min_amount', 'min_amount' => (string) $free_over ) );
+		foreach ( $zone->get_shipping_methods() as $method ) {
+			if ( 'flat_rate' === $method->id ) {
+				update_option( "woocommerce_flat_rate_{$method->instance_id}_settings", array( 'title' => 'Courier', 'cost' => (string) $flat, 'tax_status' => 'taxable' ) );
+			} elseif ( 'free_shipping' === $method->id ) {
+				update_option( "woocommerce_free_shipping_{$method->instance_id}_settings", array( 'title' => 'Free courier', 'requires' => 'min_amount', 'min_amount' => (string) $free_over ) );
+			}
+		}
 	}
 }
 
@@ -362,5 +367,27 @@ function rated_setup_photos(): array {
 		}
 	}
 	return $photos;
+}
+
+/**
+ * One payment method: WooCommerce's cheque payment, renamed. It takes no
+ * money, so the checkout can be tried from start to finish. A real store
+ * would switch this off and turn on Stripe or Windcave instead.
+ */
+function rated_setup_payments() {
+	foreach ( array( 'bacs', 'cod' ) as $gateway ) {
+		$settings            = (array) get_option( "woocommerce_{$gateway}_settings", array() );
+		$settings['enabled'] = 'no';
+		update_option( "woocommerce_{$gateway}_settings", $settings );
+	}
+	update_option(
+		'woocommerce_cheque_settings',
+		array(
+			'enabled'      => 'yes',
+			'title'        => 'Demo payment',
+			'description'  => 'This is a demo store. No money is taken and nothing is sent.',
+			'instructions' => 'This was a demo order. No money was taken and nothing will be sent.',
+		)
+	);
 }
 
