@@ -65,6 +65,9 @@ remove_action( 'wp_head', 'rsd_link' );
 remove_action( 'wp_head', 'wlwmanifest_link' );
 remove_action( 'wp_head', 'wp_generator' );
 
+// Straight quotes and apostrophes, as written.
+add_filter( 'run_wptexturize', '__return_false' );
+
 add_filter( 'document_title_separator', fn() => '|' );
 add_filter(
 	'document_title_parts',

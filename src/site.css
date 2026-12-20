@@ -292,7 +292,7 @@
     @apply text-[15px] font-normal text-muted;
   }
   .rd-trade-tag {
-    @apply mr-1 rounded-[3px] bg-yellow px-1.5 py-0.5 align-middle font-mono text-[12px] font-medium uppercase;
+    @apply mr-1 rounded-[3px] bg-yellow text-ink px-1.5 py-0.5 align-middle font-mono text-[12px] font-medium uppercase;
   }
   .rd-price-rrp {
     @apply text-[15px] font-normal text-muted;
@@ -683,4 +683,71 @@
 
 .rd-trade .elementor-widget-button {
   flex-shrink: 0;
+}
+
+/* Forms and panels: trade applications and quotes. */
+@layer components {
+  .rd-prose h2 {
+    @apply pt-6 text-[30px] leading-8;
+  }
+  .rd-prose ul {
+    @apply list-disc space-y-2 pl-6;
+  }
+  .rd-lead {
+    @apply text-[21px] leading-8;
+  }
+  .rd-panel {
+    @apply mt-8 rounded-card border-2 border-ink bg-card p-6 sm:p-8;
+  }
+  .rd-panel-title {
+    @apply block font-display text-[28px] leading-8 uppercase;
+  }
+  .rd-panel > p {
+    @apply mt-3;
+  }
+  .rd-form {
+    @apply grid gap-x-5 gap-y-4 sm:grid-cols-2;
+  }
+  .rd-form > .rd-panel-title,
+  .rd-form > .rd-form-error,
+  .rd-form > p:last-child,
+  .rd-field-wide {
+    @apply sm:col-span-2;
+  }
+  .rd-field {
+    @apply grid gap-1.5;
+  }
+  .rd-field label {
+    @apply text-[16px] font-semibold;
+  }
+  .rd-input {
+    @apply w-full rounded-control border-[1.5px] border-ink bg-white px-3 py-2.5 text-[17px] leading-6;
+  }
+  .rd-input[aria-invalid="true"] {
+    @apply border-alert;
+  }
+  .rd-form-error {
+    @apply font-semibold text-alert;
+  }
+  .rd-honeypot {
+    @apply absolute -left-[9999px] h-px w-px overflow-hidden;
+  }
+  .rd-quote > summary {
+    @apply cursor-pointer list-none;
+  }
+  .rd-quote > summary::-webkit-details-marker {
+    display: none;
+  }
+  .rd-quote > summary .rd-panel-title::after {
+    content: " +";
+  }
+  .rd-quote[open] > summary .rd-panel-title::after {
+    content: " \2212";
+  }
+}
+
+@layer components {
+  .rd-prose .rd-panel-title {
+    @apply pt-0;
+  }
 }

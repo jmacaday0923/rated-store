@@ -13,6 +13,12 @@
 	Demo store by John Macaday. Nothing here is for sale and no payment is taken.
 	<a href="<?php echo esc_url( rated_case_study_url() ); ?>" class="font-semibold underline underline-offset-2">How it was built</a>
 </p>
+<?php if ( function_exists( 'rated_trade_preview' ) && rated_trade_preview() ) : ?>
+	<div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 bg-steel px-4 py-2 text-center text-[14px] leading-5 text-white">
+		<span><span class="rd-trade-tag">Trade</span> You're seeing trade prices for this visit.</span>
+		<?php echo rated_trade_preview_button( 'font-semibold underline underline-offset-2' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+	</div>
+<?php endif; ?>
 <header class="sticky top-0 z-40 bg-ink text-white">
 	<div class="container-page flex h-16 items-center justify-between gap-6 lg:h-[72px]">
 		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="rd-logo" aria-label="Rated, home">

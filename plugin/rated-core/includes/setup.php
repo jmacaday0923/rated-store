@@ -4,7 +4,7 @@
 // `wp rated setup`. Products that already exist are left alone.
 defined( 'ABSPATH' ) || exit;
 
-const RATED_SETUP_VERSION = 2;
+const RATED_SETUP_VERSION = 3;
 
 add_action(
 	'wp_loaded',
@@ -284,11 +284,26 @@ function rated_setup_pages() {
 	update_option( 'show_on_front', 'page' );
 	update_option( 'page_on_front', $home );
 
-	rated_page(
-		'trade-accounts',
-		'Trade accounts',
-		'<p>Trade accounts are for businesses buying gear for a crew. Once your account is approved you see trade prices across the shop, 15% off most gear, and you can ask for a quote on a full order before you pay.</p>'
-	);
+	$trade = rated_page( 'trade-accounts', 'Trade accounts' );
+	if ( ! str_contains( (string) get_post_field( 'post_content', $trade ), '[rated_trade_form]' ) ) {
+		wp_update_post(
+			array(
+				'ID'           => $trade,
+				'post_content' => implode(
+					"\n\n",
+					array(
+						'<p class="rd-lead">For businesses buying gear for a crew. Once you\'re approved, you see trade prices whenever you\'re logged in.</p>',
+						'<h2>What you get</h2>',
+						'<ul><li>Trade prices on every product, 15% off most gear.</li><li>Quotes on a full order before you pay, from the cart.</li><li>Your business name on every order and quote.</li></ul>',
+						'<h2>See it first</h2>',
+						'<p>This is a demo, so you can switch trade prices on for this visit and look around the shop.</p>',
+						'[rated_trade_preview]',
+						'[rated_trade_form]',
+					)
+				),
+			)
+		);
+	}
 	rated_page(
 		'about-this-demo',
 		'About this demo',
