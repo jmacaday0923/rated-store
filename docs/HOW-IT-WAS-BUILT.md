@@ -83,6 +83,17 @@ The site tells search engines not to index it, both in the page and in the serve
 - Button padding was measured on the live pages.
 - Nothing scrolls sideways on a phone.
 
+## PageSpeed
+
+Measured on the live home page on 20 December 2026.
+
+| | Performance | Accessibility | Best practices | SEO |
+| --- | --- | --- | --- | --- |
+| Phone | 95 | 100 | 100 | 69 |
+| Desktop | 100 | 100 | 100 | 69 |
+
+On a phone the main photo shows in 1.8 seconds, and there's no blocking script time on either. SEO is lower only because the site asks search engines not to list it, which is right for a demo. On a real store that setting comes off.
+
 ## What isn't real
 
 - No real payments, orders, stock or delivery.
