@@ -18,7 +18,7 @@ Every product shows what it's rated to, as a stamped label, using the Australian
 | Page | Built with | What's on it |
 | --- | --- | --- |
 | Home | Elementor | Hero, job finder, shop by category, trade account pitch, demo note |
-| Shop | Theme + filter | Product grid with a live filter: job, category, standard, size, price |
+| Shop | Theme + filter | Product grid with a live filter: job, category, standard, size |
 | Product | Theme | Illustration, rating labels, sizes, price, trade price, spec sheet, related gear for the same jobs |
 | Cart and checkout | WooCommerce blocks | Standard cart and checkout, with "Request a quote" on the cart |
 | Trade accounts | Elementor | What a trade account gets and how to apply |
@@ -55,7 +55,7 @@ Each product is tagged with the jobs it's for, so one product can show up for se
 These live in a custom plugin, not in bought plugins:
 
 1. **Job finder:** an Elementor widget on the home page. Pick a job, see the gear for it, add it all to the cart in one go.
-2. **Live shop filter:** job, category, standard, size and price combined. Results update without a page reload, the address bar keeps the choices so a link can be shared, and it works with a keyboard and screen readers.
+2. **Live shop filter:** job, category, standard and size combined. Results update without a page reload, the address bar keeps the choices so a link can be shared, and it works with a keyboard and screen readers.
 3. **Trade accounts:** a Trade customer type. Trade customers see their trade price next to the normal price, everywhere: shop, product, cart and checkout.
 4. **Request a quote:** sends the cart to the store as a quote request instead of paying. It's saved as an order with a "Quote requested" status, so staff can turn it into a real order in wp-admin.
 
@@ -64,7 +64,7 @@ These live in a custom plugin, not in bought plugins:
 - WordPress, WooCommerce, free Elementor, ACF (free)
 - A small custom theme, with the shop and product templates in the theme
 - Tailwind CSS for the styles, compiled into one stylesheet
-- Payments: Stripe in test mode if you have a Stripe account, otherwise a demo payment method that takes no money
+- Payments: a demo payment method that takes no money
 - Hosting: Hostinger, on a subdomain such as `rated.johnmacaday.com`, with a noindex setting and a demo banner like Underglow
 
 Elementor Pro can be added later. The shop and product pages are made from small separate parts, so Pro's WooCommerce builder can arrange them without a rebuild.
