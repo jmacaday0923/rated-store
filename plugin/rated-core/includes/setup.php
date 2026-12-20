@@ -46,7 +46,7 @@ function rated_setup() {
 		$content = require RATED_DIR . 'includes/content-products.php';
 		rated_setup_settings();
 		rated_setup_terms( $content );
-		rated_setup_products( $content['products'] );
+		rated_setup_products( $content['products'], $content['size_order'] );
 
 		// Marked done last, so a setup that fails part way runs again.
 		update_option( 'rated_setup_version', RATED_SETUP_VERSION );
@@ -177,10 +177,11 @@ function rated_attribute_term( string $taxonomy, string $name, int $order = 0 ):
 	return $term->slug;
 }
 
-function rated_product_attribute( string $taxonomy, array $names, bool $variation ): WC_Product_Attribute {
+function rated_product_attribute( string $taxonomy, array $names, bool $variation, array $order = array() ): WC_Product_Attribute {
 	$ids = array();
-	foreach ( $names as $order => $name ) {
-		rated_attribute_term( $taxonomy, $name, $order );
+	foreach ( $names as $index => $name ) {
+		$position = array_search( $name, $order, true );
+		rated_attribute_term( $taxonomy, $name, false === $position ? $index : $position );
 		$ids[] = get_term_by( 'name', $name, $taxonomy )->term_id;
 	}
 	$attribute = new WC_Product_Attribute();
@@ -192,7 +193,7 @@ function rated_product_attribute( string $taxonomy, array $names, bool $variatio
 	return $attribute;
 }
 
-function rated_setup_products( array $products ) {
+function rated_setup_products( array $products, array $size_order ) {
 	foreach ( $products as $position => $item ) {
 		$slug = sanitize_title( $item['name'] );
 		if ( get_page_by_path( $slug, OBJECT, 'product' ) ) {
@@ -214,7 +215,7 @@ function rated_setup_products( array $products ) {
 
 		$attributes = array( rated_product_attribute( 'pa_standard', array( $item['std'] ), false ) );
 		if ( $variable ) {
-			$attributes[] = rated_product_attribute( $axis, $options, true );
+			$attributes[] = rated_product_attribute( $axis, $options, true, $size_order );
 		} else {
 			$product->set_regular_price( (string) $item['price'] );
 			$product->set_manage_stock( true );

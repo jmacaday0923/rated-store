@@ -53,8 +53,8 @@
   --text-hero--line-height: 0.96;
   --text-section: clamp(36px, 4.2vw, 60px);
   --text-section--line-height: 1;
-  --text-card: clamp(24px, 2vw, 28px);
-  --text-card--line-height: 1.1;
+  --text-tile: clamp(24px, 2vw, 28px);
+  --text-tile--line-height: 1.1;
   --text-base: 17px;
   --text-base--line-height: 1.55;
 
@@ -169,5 +169,170 @@
   }
   .rd-prose a {
     @apply font-semibold underline underline-offset-2;
+  }
+}
+
+/* Shop ----------------------------------------------------------------- */
+@layer components {
+  .rd-filter-groups {
+    @apply mt-4 space-y-7 lg:mt-0;
+  }
+  .rd-filter-toggle > summary {
+    list-style: none;
+  }
+  .rd-filter-toggle > summary::-webkit-details-marker {
+    display: none;
+  }
+  .rd-filter-group legend {
+    @apply mb-3 font-mono text-[13px] tracking-[0.08em] text-muted uppercase;
+  }
+  .rd-filter-list {
+    @apply space-y-1;
+  }
+  .rd-check {
+    @apply flex min-h-11 cursor-pointer items-center gap-3 text-[17px];
+  }
+  .rd-check input {
+    @apply size-5 shrink-0 cursor-pointer accent-ink;
+  }
+  .rd-filter-chips,
+  .rd-options {
+    @apply flex flex-wrap gap-2;
+  }
+  .rd-chip,
+  .rd-option {
+    @apply relative cursor-pointer;
+  }
+  .rd-chip input,
+  .rd-option input {
+    @apply absolute inset-0 size-full cursor-pointer opacity-0;
+  }
+  .rd-chip span:first-of-type,
+  .rd-option span:first-of-type {
+    @apply grid h-11 min-w-14 place-items-center rounded-control border-[1.5px] border-line bg-card px-3 text-[16px] font-semibold transition-colors;
+  }
+  .rd-chip:hover span:first-of-type,
+  .rd-option:hover span:first-of-type {
+    @apply border-ink;
+  }
+  .rd-chip input:checked + span,
+  .rd-option input:checked + span {
+    @apply border-ink bg-ink text-white;
+  }
+  .rd-chip input:focus-visible + span,
+  .rd-option input:focus-visible + span {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  .rd-option input:disabled {
+    @apply cursor-not-allowed;
+  }
+  .rd-option input:disabled + span {
+    @apply border-line bg-paper text-muted line-through;
+  }
+  .rd-select,
+  .rd-qty {
+    @apply h-11 rounded-control border-[1.5px] border-line bg-card px-3 text-[17px];
+  }
+  .rd-select {
+    @apply w-full;
+  }
+  .rd-qty {
+    @apply w-24;
+  }
+
+  .rd-chosen {
+    @apply inline-flex h-9 items-center gap-1.5 rounded-control bg-ink px-3 text-[15px] font-semibold text-white hover:bg-steel;
+  }
+  .rd-clear {
+    @apply inline-flex h-9 items-center px-2 text-[15px] font-semibold underline underline-offset-2;
+  }
+
+  .rd-grid {
+    @apply grid gap-5 sm:grid-cols-2 xl:grid-cols-3;
+  }
+  .rd-grid-4 {
+    @apply lg:grid-cols-4;
+  }
+  [data-shop][aria-busy="true"] [data-results] {
+    @apply opacity-55 transition-opacity;
+  }
+
+  .rd-card {
+    @apply relative flex flex-col overflow-hidden rounded-card border border-line bg-card transition-colors hover:border-ink;
+  }
+  .rd-card-art {
+    @apply aspect-4/3 bg-paper;
+  }
+  .rd-card-art img,
+  .rd-product-art img {
+    @apply size-full object-contain p-6;
+  }
+  .rd-card-body {
+    @apply flex flex-1 flex-col gap-2.5 p-5;
+  }
+  .rd-card-title {
+    @apply font-display text-tile;
+  }
+  .rd-card-title a::after {
+    content: "";
+    @apply absolute inset-0;
+  }
+  .rd-card-title a:focus-visible {
+    outline: none;
+  }
+  .rd-card:has(a:focus-visible) {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  .rd-card-price {
+    @apply mt-auto text-[18px] font-semibold;
+  }
+  .rd-price-from {
+    @apply text-[15px] font-normal text-muted;
+  }
+  .rd-trade-tag {
+    @apply mr-1 rounded-[3px] bg-yellow px-1.5 py-0.5 align-middle font-mono text-[12px] font-medium uppercase;
+  }
+  .rd-price-rrp {
+    @apply text-[15px] font-normal text-muted;
+  }
+
+  .rd-product-art {
+    @apply aspect-4/3 self-start rounded-card border border-line bg-card lg:sticky lg:top-24;
+  }
+  .rd-job-link {
+    @apply inline-flex h-10 items-center rounded-control border-[1.5px] border-ink px-3.5 font-semibold transition-colors hover:bg-ink hover:text-white;
+  }
+  .rd-specs > div {
+    @apply grid grid-cols-[150px_1fr] gap-4 border-b border-line py-2.5 text-[16px];
+  }
+  .rd-specs dt {
+    @apply text-muted;
+  }
+
+  .woocommerce-notices-wrapper:not(:empty),
+  .woocommerce-message,
+  .woocommerce-error,
+  .woocommerce-info {
+    @apply mt-6;
+  }
+  .woocommerce-message,
+  .woocommerce-info,
+  .woocommerce-error li {
+    @apply flex flex-wrap items-center justify-between gap-4 rounded-card border-l-4 border-ink bg-card p-4 font-semibold;
+  }
+  .woocommerce-error li {
+    @apply border-alert;
+  }
+  .woocommerce-message .button {
+    @apply underline underline-offset-2;
+  }
+  .woocommerce-pagination ul {
+    @apply mt-8 flex gap-2;
+  }
+  .woocommerce-pagination a,
+  .woocommerce-pagination span {
+    @apply grid size-11 place-items-center rounded-control border border-line bg-card font-semibold;
   }
 }

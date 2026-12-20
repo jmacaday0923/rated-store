@@ -8,6 +8,7 @@ $boots  = array( 'UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11', 'UK 12', 'UK 13' );
 $hats   = array( 'White', 'Yellow' );
 
 return array(
+	'size_order' => array_merge( $sizes, $boots ),
 	'categories' => array(
 		'head'    => 'Head',
 		'eyes'    => 'Eyes and face',
