@@ -511,7 +511,7 @@
 
 /* Hero */
 .e-con.rd-hero {
-  background: var(--color-ink);
+  background-color: var(--color-ink);
   color: var(--color-white);
   --padding-top: 64px;
   --padding-bottom: 72px;
@@ -749,5 +749,25 @@
 @layer components {
   .rd-prose .rd-panel-title {
     @apply pt-0;
+  }
+}
+
+/* Unlayered, so it wins over Elementor's rule that keeps images inside their box. */
+.rd-kit .rd-kit-photo {
+  display: block;
+  width: calc(100% + 2.5rem);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin: -1.25rem -1.25rem 1.25rem;
+  border-radius: 8px 8px 0 0;
+  object-fit: cover;
+}
+
+@media (width >= 40rem) {
+  .rd-kit .rd-kit-photo {
+    width: calc(100% + 3.5rem);
+    aspect-ratio: 5 / 2;
+    margin: -1.75rem -1.75rem 1.5rem;
   }
 }

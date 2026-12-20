@@ -17,14 +17,17 @@ $box = fn( array $settings, array $children, bool $inner = true ) => array(
 	'elements' => $children,
 );
 
-$section = fn( string $title, string $anchor, string $classes, array $children ) => $box(
-	array_filter(
-		array(
-			'_title'      => $title,
-			'html_tag'    => 'section',
-			'_element_id' => $anchor,
-			'css_classes' => "rd-section {$classes}",
-		)
+$section = fn( string $title, string $anchor, string $classes, array $children, array $extra = array() ) => $box(
+	array_merge(
+		array_filter(
+			array(
+				'_title'      => $title,
+				'html_tag'    => 'section',
+				'_element_id' => $anchor,
+				'css_classes' => "rd-section {$classes}",
+			)
+		),
+		$extra
 	),
 	array( $box( array( 'css_classes' => 'rd-page' ), $children ) ),
 	false
@@ -85,7 +88,26 @@ $point = fn( string $label, string $title, string $body ) => $box(
 	)
 );
 
-$shop = '/shop/';
+$shop  = '/shop/';
+$photo = (int) ( get_option( 'rated_photos' )['hero'] ?? 0 );
+
+// The hero photo is an Elementor background, so it can be changed in the editor.
+$hero_background = $photo ? array(
+	'background_background'                  => 'classic',
+	'background_image'                       => array( 'id' => $photo, 'url' => wp_get_attachment_image_url( $photo, 'full' ) ),
+	'background_image_mobile'                => array( 'id' => $photo, 'size' => 'medium_large', 'url' => wp_get_attachment_image_url( $photo, 'medium_large' ) ),
+	'background_position'                    => 'center right',
+	'background_size'                        => 'cover',
+	'background_repeat'                      => 'no-repeat',
+	'background_overlay_background'          => 'gradient',
+	'background_overlay_color'               => '#17191b',
+	'background_overlay_color_stop'          => array( 'unit' => '%', 'size' => 35 ),
+	'background_overlay_color_b'             => 'rgba(23, 25, 27, 0.35)',
+	'background_overlay_color_b_stop'        => array( 'unit' => '%', 'size' => 100 ),
+	'background_overlay_gradient_type'       => 'linear',
+	'background_overlay_gradient_angle'      => array( 'unit' => 'deg', 'size' => 90 ),
+	'background_overlay_gradient_angle_mobile' => array( 'unit' => 'deg', 'size' => 180 ),
+) : array();
 
 return array(
 	$section(
@@ -108,7 +130,8 @@ return array(
 					),
 				)
 			),
-		)
+		),
+		$hero_background
 	),
 	$section(
 		'Job finder',

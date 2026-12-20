@@ -70,3 +70,37 @@ function rated_specs( WC_Product $product ): array {
 	}
 	return $specs;
 }
+
+// A photo for each job, shown at the top of its kit in the job finder.
+add_action(
+	'acf/include_fields',
+	function () {
+		acf_add_local_field_group(
+			array(
+				'key'      => 'group_rated_job',
+				'title'    => 'Job photo',
+				'fields'   => array(
+					array(
+						'key'           => 'field_rated_job_photo',
+						'name'          => 'photo',
+						'label'         => 'Photo',
+						'type'          => 'image',
+						'return_format' => 'id',
+						'preview_size'  => 'medium',
+						'instructions'  => 'A wide photo of the work, at least 960 pixels across. No brand logos.',
+					),
+				),
+				'location' => array(
+					array(
+						array(
+							'param'    => 'taxonomy',
+							'operator' => '==',
+							'value'    => 'rated_job',
+						),
+					),
+				),
+			)
+		);
+	}
+);
+

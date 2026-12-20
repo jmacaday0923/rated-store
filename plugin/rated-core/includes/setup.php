@@ -4,7 +4,10 @@
 // `wp rated setup`. Products that already exist are left alone.
 defined( 'ABSPATH' ) || exit;
 
-const RATED_SETUP_VERSION = 3;
+const RATED_SETUP_VERSION = 4;
+
+// Raised when the home page layout changes, so setup writes it again.
+const RATED_HOME_VERSION = 2;
 
 add_action(
 	'wp_loaded',
@@ -47,6 +50,7 @@ function rated_setup() {
 		rated_setup_settings();
 		rated_setup_terms( $content );
 		rated_setup_products( $content['products'], $content['size_order'] );
+		rated_setup_photos();
 		rated_setup_pages();
 
 		// Marked done last, so a setup that fails part way runs again.
@@ -88,6 +92,8 @@ function rated_setup_settings() {
 		'elementor_disable_typography_schemes' => 'yes',
 		'elementor_google_font'             => '0',
 		'elementor_unfiltered_files_upload' => '0',
+		// The hero photo is the only background image, and it should load straight away.
+		'elementor_lazy_load_background_images' => '0',
 	);
 	foreach ( $options as $name => $value ) {
 		update_option( $name, $value );
@@ -272,7 +278,7 @@ function rated_setup_pages() {
 	}
 
 	$home = rated_page( 'home', 'Home' );
-	if ( ! get_post_meta( $home, '_elementor_data', true ) ) {
+	if ( (int) get_post_meta( $home, '_rated_home_version', true ) < RATED_HOME_VERSION ) {
 		$data = require RATED_DIR . 'includes/content-home.php';
 		update_post_meta( $home, '_elementor_edit_mode', 'builder' );
 		update_post_meta( $home, '_elementor_template_type', 'wp-page' );
@@ -280,6 +286,7 @@ function rated_setup_pages() {
 		update_post_meta( $home, '_wp_page_template', 'default' );
 		update_post_meta( $home, '_elementor_data', wp_slash( wp_json_encode( $data ) ) );
 		delete_post_meta( $home, '_elementor_css' );
+		update_post_meta( $home, '_rated_home_version', RATED_HOME_VERSION );
 	}
 	update_option( 'show_on_front', 'page' );
 	update_option( 'page_on_front', $home );
@@ -310,5 +317,50 @@ function rated_setup_pages() {
 		'<p>Rated is a concept store built by John Macaday to show a WooCommerce build from start to finish. The products, prices and stock are made up. Nothing here is for sale and no payment is taken.</p>'
 		. '<p>It runs on WordPress, WooCommerce, the free version of Elementor and Advanced Custom Fields, with a custom theme. The shop filter, the job finder and the quick add to cart are custom code.</p>'
 	);
+}
+
+/**
+ * Adds the photos to the media library once, so WordPress makes the smaller
+ * sizes and they can be swapped in the admin. Returns name => attachment ID.
+ */
+function rated_setup_photos(): array {
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	require_once ABSPATH . 'wp-admin/includes/media.php';
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+
+	$photos = (array) get_option( 'rated_photos', array() );
+	$alts   = array(
+		'hero'              => 'Two workers in hi-vis vests and yellow hard hats tying steel reinforcing on a building site.',
+		'working-at-height' => 'Workers in harnesses and hard hats on a scaffold.',
+		'roadwork'          => 'A road worker in orange hi-vis using a jackhammer beside a traffic cone.',
+		'cutting-grinding'  => 'A worker in a hard hat cutting steel with an angle grinder, sparks flying.',
+		'wet-cold'          => 'A worker in waterproof gear laying pavers in the rain.',
+		'noisy-sites'       => 'A worker in a yellow hard hat with earmuffs around his neck.',
+	);
+
+	foreach ( $alts as $name => $alt ) {
+		if ( ! empty( $photos[ $name ] ) && get_post( $photos[ $name ] ) ) {
+			continue;
+		}
+		$copy = wp_tempnam( $name . '.webp' );
+		copy( RATED_DIR . "assets/photos/{$name}.webp", $copy );
+		$id = media_handle_sideload( array( 'name' => "rated-{$name}.webp", 'tmp_name' => $copy ), 0, $alt );
+		if ( is_wp_error( $id ) ) {
+			wp_delete_file( $copy );
+			continue;
+		}
+		update_post_meta( $id, '_wp_attachment_image_alt', $alt );
+		$photos[ $name ] = $id;
+	}
+	update_option( 'rated_photos', $photos, false );
+
+	foreach ( $photos as $name => $id ) {
+		$job = get_term_by( 'slug', $name, 'rated_job' );
+		if ( $job && ! get_term_meta( $job->term_id, 'photo', true ) ) {
+			update_term_meta( $job->term_id, 'photo', $id );
+			update_term_meta( $job->term_id, '_photo', 'field_rated_job_photo' );
+		}
+	}
+	return $photos;
 }
 

@@ -93,6 +93,12 @@ class Job_Finder extends Widget_Base {
 					<?php $kit = $this->kit( $job ); ?>
 					<form class="rd-kit" method="post" action="<?php echo esc_url( wc_get_cart_url() ); ?>" data-kit="<?php echo esc_attr( $job->slug ); ?>">
 						<?php wp_nonce_field( 'rated_kit', 'rated_kit_nonce' ); ?>
+						<?php
+						$photo = (int) get_term_meta( $job->term_id, 'photo', true );
+						if ( $photo ) {
+							echo wp_get_attachment_image( $photo, 'large', false, array( 'class' => 'rd-kit-photo', 'loading' => 'lazy', 'sizes' => '(min-width: 1024px) 760px, calc(100vw - 40px)' ) );
+						}
+						?>
 						<div class="rd-kit-head">
 							<h3 class="rd-kit-title"><?php echo esc_html( str_replace( '{job}', $job->name, $settings['kit_title'] ) ); ?></h3>
 							<p class="text-[15px] text-muted"><?php echo esc_html( $settings['note'] ); ?></p>
