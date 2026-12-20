@@ -134,4 +134,49 @@
       }
     });
   }
+
+  // Job kits on the home page ---------------------------------------
+  document.querySelectorAll("[data-kit]").forEach((kit) => {
+    const status = kit.querySelector("[data-kit-status]");
+    const button = kit.querySelector("[data-kit-button]");
+
+    // Picking a size ticks the item.
+    kit.addEventListener("change", (event) => {
+      const size = event.target.closest("[data-kit-size]");
+      if (size?.value) size.closest("li").querySelector("[data-kit-item]").checked = true;
+    });
+
+    kit.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const items = [];
+      for (const box of kit.querySelectorAll("[data-kit-item]:checked")) {
+        const size = box.closest("li").querySelector("[data-kit-size]");
+        if (size && !size.value) {
+          status.textContent = `Choose a ${size.dataset.kitSize || "size"} for the ${box.closest("li").querySelector("label").textContent.toLowerCase()}.`;
+          size.focus();
+          return;
+        }
+        items.push(Number(size ? size.value : box.value));
+      }
+      if (!items.length) {
+        status.textContent = "Tick at least one item.";
+        return;
+      }
+      button.setAttribute("aria-disabled", "true");
+      status.textContent = "Adding...";
+      try {
+        let cart;
+        for (const id of items) {
+          cart = await storeApi("cart/add-item", { method: "POST", body: JSON.stringify({ id, quantity: 1 }) });
+        }
+        setCount(cart.items_count);
+        const word = items.length === 1 ? "item" : "items";
+        status.innerHTML = `${items.length} ${word} added to your cart. <a href="${config.cart}" class="underline underline-offset-2">View cart</a>`;
+      } catch (error) {
+        status.textContent = error.message.replace(/<[^>]+>/g, "");
+      } finally {
+        button.removeAttribute("aria-disabled");
+      }
+    });
+  });
 })();

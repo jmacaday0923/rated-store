@@ -4,7 +4,7 @@
 // `wp rated setup`. Products that already exist are left alone.
 defined( 'ABSPATH' ) || exit;
 
-const RATED_SETUP_VERSION = 1;
+const RATED_SETUP_VERSION = 2;
 
 add_action(
 	'wp_loaded',
@@ -47,6 +47,7 @@ function rated_setup() {
 		rated_setup_settings();
 		rated_setup_terms( $content );
 		rated_setup_products( $content['products'], $content['size_order'] );
+		rated_setup_pages();
 
 		// Marked done last, so a setup that fails part way runs again.
 		update_option( 'rated_setup_version', RATED_SETUP_VERSION );
@@ -244,3 +245,55 @@ function rated_setup_products( array $products, array $size_order ) {
 		}
 	}
 }
+
+/** A page by its slug, created if it isn't there yet. */
+function rated_page( string $slug, string $title, string $content = '' ): int {
+	$page = get_page_by_path( $slug );
+	if ( $page ) {
+		return $page->ID;
+	}
+	return (int) wp_insert_post(
+		array(
+			'post_type'    => 'page',
+			'post_status'  => 'publish',
+			'post_title'   => $title,
+			'post_name'    => $slug,
+			'post_content' => $content,
+		)
+	);
+}
+
+function rated_setup_pages() {
+	// WordPress's sample content has no place in a shop.
+	foreach ( array( get_page_by_path( 'sample-page' ), get_page_by_path( 'hello-world', OBJECT, 'post' ) ) as $sample ) {
+		if ( $sample ) {
+			wp_delete_post( $sample->ID, true );
+		}
+	}
+
+	$home = rated_page( 'home', 'Home' );
+	if ( ! get_post_meta( $home, '_elementor_data', true ) ) {
+		$data = require RATED_DIR . 'includes/content-home.php';
+		update_post_meta( $home, '_elementor_edit_mode', 'builder' );
+		update_post_meta( $home, '_elementor_template_type', 'wp-page' );
+		update_post_meta( $home, '_elementor_version', defined( 'ELEMENTOR_VERSION' ) ? ELEMENTOR_VERSION : '' );
+		update_post_meta( $home, '_wp_page_template', 'default' );
+		update_post_meta( $home, '_elementor_data', wp_slash( wp_json_encode( $data ) ) );
+		delete_post_meta( $home, '_elementor_css' );
+	}
+	update_option( 'show_on_front', 'page' );
+	update_option( 'page_on_front', $home );
+
+	rated_page(
+		'trade-accounts',
+		'Trade accounts',
+		'<p>Trade accounts are for businesses buying gear for a crew. Once your account is approved you see trade prices across the shop, 15% off most gear, and you can ask for a quote on a full order before you pay.</p>'
+	);
+	rated_page(
+		'about-this-demo',
+		'About this demo',
+		'<p>Rated is a concept store built by John Macaday to show a WooCommerce build from start to finish. The products, prices and stock are made up. Nothing here is for sale and no payment is taken.</p>'
+		. '<p>It runs on WordPress, WooCommerce, the free version of Elementor and Advanced Custom Fields, with a custom theme. The shop filter, the job finder and the quick add to cart are custom code.</p>'
+	);
+}
+

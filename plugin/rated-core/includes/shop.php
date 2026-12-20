@@ -129,13 +129,11 @@ function rated_price_html( WC_Product $product ): string {
 	);
 }
 
+// Registered everywhere so Elementor widgets can ask for it; enqueued here on shop pages.
 add_action(
 	'wp_enqueue_scripts',
 	function () {
-		if ( ! is_shop() && ! is_product_taxonomy() && ! is_product() ) {
-			return;
-		}
-		wp_enqueue_script( 'rated-shop', RATED_URL . 'assets/shop.js', array(), RATED_VERSION . '.' . filemtime( RATED_DIR . 'assets/shop.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
+		wp_register_script( 'rated-shop', RATED_URL . 'assets/shop.js', array(), RATED_VERSION . '.' . filemtime( RATED_DIR . 'assets/shop.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
 		wp_add_inline_script(
 			'rated-shop',
 			'window.ratedShop = ' . wp_json_encode(
@@ -146,6 +144,9 @@ add_action(
 			) . ';',
 			'before'
 		);
+		if ( is_shop() || is_product_taxonomy() || is_product() ) {
+			wp_enqueue_script( 'rated-shop' );
+		}
 	}
 );
 

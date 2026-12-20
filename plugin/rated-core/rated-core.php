@@ -21,6 +21,8 @@ require RATED_DIR . 'includes/catalogue.php';
 require RATED_DIR . 'includes/fields.php';
 require RATED_DIR . 'includes/trade.php';
 require RATED_DIR . 'includes/shop.php';
+require RATED_DIR . 'includes/kit.php';
+require RATED_DIR . 'includes/elementor.php';
 require RATED_DIR . 'includes/setup.php';
 
 register_activation_hook(

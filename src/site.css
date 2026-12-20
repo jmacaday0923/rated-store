@@ -336,3 +336,351 @@
     @apply grid size-11 place-items-center rounded-control border border-line bg-card font-semibold;
   }
 }
+
+@layer components {
+  .rd-text-link {
+    @apply font-semibold underline decoration-2 underline-offset-4 hover:decoration-yellow-deep;
+  }
+
+  /* Job finder: the jobs are radio buttons, the kit for the ticked one shows. */
+  .rd-finder {
+    @apply grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:gap-10;
+  }
+  .rd-finder-jobs {
+    @apply m-0 grid content-start gap-2 border-0 p-0;
+  }
+  .rd-finder-question {
+    @apply mb-3 font-display text-[24px] leading-7 uppercase;
+  }
+  .rd-finder-job {
+    @apply relative grid cursor-pointer gap-1 rounded-card border-2 border-line bg-card py-4 pr-4 pl-12 transition-colors;
+  }
+  .rd-finder-job:hover {
+    @apply border-ink;
+  }
+  .rd-finder-job input {
+    @apply absolute top-[19px] left-4 size-5 accent-ink;
+  }
+  .rd-finder-job:has(input:checked) {
+    @apply border-ink bg-ink text-white;
+  }
+  .rd-finder-job:has(input:checked) input {
+    accent-color: var(--color-yellow);
+  }
+  .rd-finder-job:has(input:focus-visible) {
+    @apply outline-3 outline-offset-2 outline-ink;
+  }
+  .rd-finder-job-name {
+    @apply text-[18px] leading-6 font-semibold;
+  }
+  .rd-finder-job-text {
+    @apply text-[15px] leading-[22px] text-muted;
+  }
+  .rd-finder-job:has(input:checked) .rd-finder-job-text {
+    @apply text-white/75;
+  }
+  .rd-kit {
+    @apply hidden rounded-card border-2 border-ink bg-card p-5 sm:p-7;
+  }
+  .rd-kit-head {
+    @apply mb-5 grid gap-1;
+  }
+  .rd-kit-title {
+    @apply text-[28px] leading-8;
+  }
+  .rd-kit-list {
+    @apply m-0 grid list-none gap-0 p-0;
+  }
+  .rd-kit-item {
+    @apply grid grid-cols-[auto_64px_minmax(0,1fr)] items-center gap-x-4 gap-y-3 border-t border-line py-4 sm:grid-cols-[auto_80px_minmax(0,1fr)_auto];
+  }
+  .rd-kit-item > input {
+    @apply size-5 accent-ink;
+  }
+  .rd-kit-item img {
+    @apply h-auto w-full rounded-control bg-paper;
+  }
+  .rd-kit-name {
+    @apply cursor-pointer text-[17px] leading-6 font-semibold;
+  }
+  .rd-kit-size {
+    @apply col-start-3 sm:col-start-auto;
+  }
+  .rd-kit-size .rd-select {
+    @apply w-full min-w-28;
+  }
+  .rd-kit-foot {
+    @apply mt-2 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-5;
+  }
+
+  /* Types of gear */
+  .rd-types {
+    @apply m-0 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4;
+  }
+  .rd-type {
+    @apply grid h-full gap-1 rounded-card border-2 border-line bg-card p-4 transition-colors hover:border-ink;
+  }
+  .rd-type img {
+    @apply mb-2 h-auto w-full rounded-control bg-paper;
+  }
+  .rd-type-name {
+    @apply font-display text-[22px] leading-6 uppercase;
+  }
+}
+
+/*
+ * Elementor layout. These rules sit outside Tailwind's layers on purpose:
+ * Elementor's CSS is unlayered, so layered rules would lose to it. They set
+ * the variables Elementor's containers read. Spacing set in the Elementor
+ * panel still wins, because it is more specific.
+ */
+.rd-section.e-con,
+.rd-section .e-con {
+  --padding-top: 0px;
+  --padding-right: 0px;
+  --padding-bottom: 0px;
+  --padding-left: 0px;
+  --gap: 0px;
+  --row-gap: 0px;
+  --column-gap: 0px;
+  --margin-top: 0px;
+  --margin-bottom: 0px;
+}
+
+.rd-section.e-con {
+  --padding-top: 72px;
+  --padding-bottom: 72px;
+}
+
+@media (width >= 1024px) {
+  .rd-section.e-con {
+    --padding-top: 112px;
+    --padding-bottom: 112px;
+  }
+}
+
+.e-con.rd-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1360px;
+  --padding-left: 20px;
+  --padding-right: 20px;
+}
+
+@media (width >= 768px) {
+  .e-con.rd-page {
+    --padding-left: 40px;
+    --padding-right: 40px;
+  }
+}
+
+.e-con.rd-section-paper {
+  background-color: var(--color-card);
+  border-block: 1px solid var(--color-line);
+}
+
+.e-con.rd-section-yellow {
+  background-color: var(--color-yellow);
+  color: var(--color-ink);
+  --padding-top: 56px;
+  --padding-bottom: 56px;
+}
+
+.rd-section .elementor-heading-title {
+  color: inherit;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.rd-section .elementor-widget-text-editor {
+  color: inherit;
+}
+
+.rd-section .elementor-widget-text-editor p {
+  margin: 0;
+}
+
+.rd-eyebrow p {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Hero */
+.e-con.rd-hero {
+  background: var(--color-ink);
+  color: var(--color-white);
+  --padding-top: 64px;
+  --padding-bottom: 72px;
+}
+
+@media (width >= 1024px) {
+  .e-con.rd-hero {
+    --padding-top: 120px;
+    --padding-bottom: 128px;
+  }
+}
+
+.e-con.rd-hero-copy {
+  max-width: 820px;
+  --gap: 20px;
+  --row-gap: 20px;
+}
+
+.rd-hero .rd-eyebrow p {
+  color: var(--color-yellow);
+}
+
+.rd-hero-title .elementor-heading-title {
+  font-size: var(--text-hero);
+  line-height: var(--text-hero--line-height);
+}
+
+.rd-hero-text p {
+  max-width: 600px;
+  font-size: 19px;
+  line-height: 30px;
+  color: rgb(255 255 255 / 0.8);
+}
+
+.e-con.rd-actions {
+  --flex-direction: row;
+  --flex-wrap: wrap;
+  --gap: 12px;
+  --row-gap: 12px;
+  --column-gap: 12px;
+  --margin-top: 12px;
+}
+
+/* Section headings: title left, intro right on wide screens. */
+.e-con.rd-heading-row {
+  --gap: 12px;
+  --row-gap: 12px;
+  --margin-bottom: 36px;
+}
+
+.rd-section-title .elementor-heading-title {
+  max-width: 760px;
+  font-size: var(--text-section);
+  line-height: var(--text-section--line-height);
+}
+
+.rd-intro p {
+  max-width: 640px;
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--color-muted);
+}
+
+.rd-section-yellow .rd-intro p {
+  color: var(--color-ink);
+}
+
+/* Label explainers */
+.e-con.rd-points {
+  --flex-direction: column;
+  --gap: 16px;
+  --row-gap: 16px;
+}
+
+@media (width >= 900px) {
+  .e-con.rd-points {
+    --flex-direction: row;
+    --gap: 24px;
+    --column-gap: 24px;
+  }
+}
+
+.e-con.rd-point {
+  flex: 1 1 0;
+  border-top: 3px solid var(--color-ink);
+  --padding-top: 20px;
+  --gap: 10px;
+  --row-gap: 10px;
+}
+
+.rd-point-title .elementor-heading-title {
+  font-size: 26px;
+  line-height: 30px;
+}
+
+.rd-point-text p {
+  color: var(--color-muted);
+}
+
+/* Trade band */
+.e-con.rd-trade {
+  --flex-direction: column;
+  --gap: 24px;
+  --row-gap: 24px;
+  --align-items: flex-start;
+}
+
+@media (width >= 900px) {
+  .e-con.rd-trade {
+    --flex-direction: row;
+    --align-items: center;
+    --justify-content: space-between;
+  }
+}
+
+.e-con.rd-trade-copy {
+  --gap: 12px;
+  --row-gap: 12px;
+}
+
+/* Buttons made with Elementor's own Button widget. */
+.rd-btn .elementor-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-control);
+  padding: 11px 28px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+
+.rd-btn-primary .elementor-button {
+  background-color: var(--color-yellow);
+  color: var(--color-ink);
+}
+
+.rd-btn-primary .elementor-button:hover,
+.rd-btn-primary .elementor-button:focus-visible {
+  background-color: var(--color-yellow-deep);
+  color: var(--color-ink);
+}
+
+.rd-btn-light .elementor-button {
+  background-color: transparent;
+  color: var(--color-white);
+  box-shadow: inset 0 0 0 2px var(--color-white);
+}
+
+.rd-btn-light .elementor-button:hover,
+.rd-btn-light .elementor-button:focus-visible {
+  background-color: var(--color-white);
+  color: var(--color-ink);
+}
+
+.rd-btn-dark .elementor-button {
+  background-color: var(--color-ink);
+  color: var(--color-white);
+}
+
+.rd-btn-dark .elementor-button:hover,
+.rd-btn-dark .elementor-button:focus-visible {
+  background-color: var(--color-steel);
+  color: var(--color-white);
+}
+
+.rd-trade .elementor-widget-button {
+  flex-shrink: 0;
+}
