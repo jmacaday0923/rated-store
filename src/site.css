@@ -1081,3 +1081,7 @@
   font-weight: 600;
   text-transform: none;
 }
+
+.rd-store-page .checkout-order-summary-block-fill-wrapper .wc-block-components-checkout-step__heading {
+  padding: 16px 16px 0;
+}
