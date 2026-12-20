@@ -1,0 +1,173 @@
+/* Source for theme/rated/assets/site.css. Build with `npm run build`. */
+@import "tailwindcss" source(none);
+@source "../theme/rated";
+@source "../plugin/rated-core";
+
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/barlow-condensed-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/barlow-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/barlow-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("fonts/ibm-plex-mono-500.woff2") format("woff2");
+}
+
+@theme {
+  --color-ink: #17191b;
+  --color-steel: #2a2e32;
+  --color-paper: #f4f3ee;
+  --color-card: #ffffff;
+  --color-line: #d9d7cf;
+  --color-muted: #55595d;
+  --color-yellow: #ffd21f;
+  --color-yellow-deep: #f0c000;
+  --color-ok: #1d6f39;
+  --color-alert: #a8231b;
+  --color-white: #ffffff;
+
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Barlow", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --text-hero: clamp(52px, 7.4vw, 104px);
+  --text-hero--line-height: 0.96;
+  --text-section: clamp(36px, 4.2vw, 60px);
+  --text-section--line-height: 1;
+  --text-card: clamp(24px, 2vw, 28px);
+  --text-card--line-height: 1.1;
+  --text-base: 17px;
+  --text-base--line-height: 1.55;
+
+  --radius-control: 4px;
+  --radius-card: 10px;
+
+  --spacing-18: 4.5rem;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 88px;
+  }
+  body {
+    @apply bg-paper font-sans text-base text-ink antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display font-bold tracking-[0.005em] text-balance uppercase;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  .bg-ink :focus-visible,
+  .bg-steel :focus-visible {
+    outline-color: var(--color-yellow);
+  }
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  @media (width >= 768px) {
+    padding-inline: 40px;
+  }
+}
+
+@layer components {
+  .rd-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-control text-[16px] leading-[22px] font-semibold whitespace-nowrap transition-colors duration-150;
+    padding: 11px 28px;
+  }
+  .rd-button-primary {
+    @apply bg-yellow text-ink hover:bg-yellow-deep;
+  }
+  .rd-button-dark {
+    @apply bg-ink text-white hover:bg-steel;
+  }
+  .rd-button-quiet {
+    @apply text-ink ring-2 ring-ink ring-inset hover:bg-ink hover:text-white;
+  }
+  .bg-ink .rd-button-quiet {
+    @apply text-white ring-white hover:bg-white hover:text-ink;
+  }
+  .rd-button[disabled],
+  .rd-button[aria-disabled="true"] {
+    @apply cursor-not-allowed opacity-55;
+  }
+
+  /* The stamped rating label, like the print on real gear. */
+  .rd-label {
+    @apply inline-flex items-center gap-1.5 rounded-[3px] border-[1.5px] border-ink px-2 py-[3px] font-mono text-[12px] leading-4 tracking-[0.02em] text-ink uppercase;
+  }
+  .rd-label-yellow {
+    @apply border-ink bg-yellow;
+  }
+
+  .rd-logo {
+    @apply inline-flex items-center gap-2.5 font-display text-[30px] leading-none font-bold tracking-[0.02em] uppercase;
+  }
+  .rd-logo-mark {
+    @apply grid size-9 place-items-center rounded-control bg-yellow text-[24px] text-ink;
+  }
+  .rd-nav-link {
+    @apply py-2 font-semibold text-white/85 transition-colors hover:text-yellow;
+  }
+  .rd-icon-link {
+    @apply grid size-11 cursor-pointer place-items-center rounded-control text-white transition-colors hover:text-yellow;
+  }
+  .rd-icon-link::-webkit-details-marker {
+    display: none;
+  }
+  .rd-cart-link {
+    @apply inline-flex h-11 items-center gap-2 rounded-control bg-yellow px-3.5 font-semibold text-ink transition-colors hover:bg-yellow-deep;
+  }
+  .rd-menu summary {
+    list-style: none;
+  }
+  .rd-menu-panel {
+    @apply absolute inset-x-0 top-full border-t border-white/15 bg-ink pb-4;
+  }
+  .rd-menu-panel a {
+    @apply block px-5 py-3.5 text-[19px] font-semibold;
+  }
+  .rd-footer-title {
+    @apply font-mono text-[13px] font-medium tracking-[0.08em] text-yellow;
+  }
+  .rd-footer-link {
+    @apply text-white/80 transition-colors hover:text-yellow;
+  }
+  .rd-page-title {
+    @apply text-section;
+  }
+  .rd-prose {
+    @apply max-w-[720px] space-y-4 text-[18px];
+  }
+  .rd-prose a {
+    @apply font-semibold underline underline-offset-2;
+  }
+}
