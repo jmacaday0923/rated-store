@@ -27,6 +27,20 @@ add_filter(
 	2
 );
 
+// The empty cart lists new products in a block that skips the theme's product card.
+add_filter(
+	'woocommerce_blocks_product_grid_item_html',
+	fn( $html, $data, $product ) => $data->image
+		? str_replace(
+			$data->image,
+			sprintf( '<div class="wc-block-grid__product-image"><img src="%s" alt="" width="400" height="300"></div>', esc_url( rated_art_url( $product ) ) ),
+			$html
+		)
+		: $html,
+	10,
+	3
+);
+
 // Order emails and the account pages use the classic thumbnail.
 add_filter(
 	'woocommerce_cart_item_thumbnail',
